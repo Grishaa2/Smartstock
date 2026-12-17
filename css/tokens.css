@@ -1,0 +1,22 @@
+/* Design tokens: colours, fonts. Light is the default; dark follows the
+   system setting or a data-theme="dark" attribute on <html>. */
+:root{
+  --bg:#F2F5EE;--surface:#FFFFFF;--surface2:#E8EFE5;--ink:#10261F;--muted:#556760;--line:#D9E2D6;
+  --brand:#0E7A5A;--on-brand:#FFFFFF;--amber:#F2B134;--on-amber:#2B1D00;
+  --warn-bg:#FCEBC0;--warn-ink:#6B4700;--bad:#B3361F;--bad-bg:#F9DDD6;--ok-bg:#D5EEE2;--ok-ink:#0B5B43;--bar:#A9D6C4;
+  --display:'Bricolage Grotesque','DM Sans','Noto Sans Khmer','Khmer OS Battambang','Khmer OS System',system-ui,sans-serif;
+  --body:'DM Sans','Noto Sans Khmer','Khmer OS System','Khmer OS Battambang',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1D18;--surface:#12302A;--surface2:#183B33;--ink:#E8F1ED;--muted:#9DB6AC;--line:#244A40;
+    --brand:#4CC9A0;--on-brand:#06201A;--warn-bg:#4A3A12;--warn-ink:#F7D88A;--bad:#FF9A85;--bad-bg:#4B231C;
+    --ok-bg:#1B4A3D;--ok-ink:#9BE3C7;--bar:#2F6A58;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1D18;--surface:#12302A;--surface2:#183B33;--ink:#E8F1ED;--muted:#9DB6AC;--line:#244A40;
+  --brand:#4CC9A0;--on-brand:#06201A;--warn-bg:#4A3A12;--warn-ink:#F7D88A;--bad:#FF9A85;--bad-bg:#4B231C;
+  --ok-bg:#1B4A3D;--ok-ink:#9BE3C7;--bar:#2F6A58;color-scheme:dark;
+}

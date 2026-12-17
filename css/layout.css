@@ -1,0 +1,27 @@
+/* App shell: header, navigation (bottom bar on phones, side rail on wide
+   screens), page wrapper and shared grids. */
+.top{position:sticky;top:0;z-index:20;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px/1 var(--display);letter-spacing:-.01em}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center}
+.shop{font:500 14px var(--body);color:var(--muted);display:block;margin-top:3px;letter-spacing:0}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.top-actions{display:flex;gap:8px;align-items:center}
+.langbtn{min-width:44px;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+
+main{padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.grid2{display:grid;gap:16px}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;min-height:60px;font:500 13px var(--body);color:var(--muted);cursor:pointer}
+.tab svg{width:24px;height:24px}
+.tab[aria-current="page"]{color:var(--brand);font-weight:700}
+
+@media (min-width:860px){
+  .tabs{top:64px;bottom:0;right:auto;width:200px;grid-template-columns:1fr;align-content:start;gap:4px;padding:16px 12px;border-top:0;border-right:1px solid var(--line)}
+  .tab{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:16px;border-radius:12px;min-height:48px}
+  .tab[aria-current="page"]{background:var(--surface2)}
+  main{margin-left:200px;padding:24px 32px 48px}
+  .grid2{grid-template-columns:1.1fr .9fr;align-items:start}
+}

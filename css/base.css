@@ -1,0 +1,21 @@
+/* Reset, page defaults, type scale and small utilities. */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+.h1{font:700 clamp(26px,5vw,36px)/1.1 var(--display);letter-spacing:-.015em}
+.h2{font:700 20px/1.2 var(--display)}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Khmer script needs a little more room and no tight tracking. */
+html[lang="km"] body{line-height:1.6}
+html[lang="km"] .h1,html[lang="km"] .h2,html[lang="km"] .brand{letter-spacing:0}
+html[lang="km"] .eyebrow{letter-spacing:0}

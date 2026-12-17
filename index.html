@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartStock</title>
+<meta name="theme-color" content="#0E7A5A">
+<meta name="claude:search" content="SmartStock is a mobile-first inventory app for small minimarts. You track stock, get low-stock and expiry alerts, record daily sales and see revenue and estimated profit. It uses sample data to start, saves changes in the browser, and works like a small point-of-sale and stock-keeping tool.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/views.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4z"/><path d="M4 8v8l8 4 8-4V8"/><path d="M12 12v8"/></svg></span>
+    <div>SmartStock<span class="shop" id="shopName"></span></div>
+  </div>
+  <div class="top-actions">
+    <button class="langbtn" id="langBtn" type="button" aria-label="Language">EN</button>
+    <button class="iconbtn" id="openSettings" aria-label="Settings" data-i18n-aria="settings.open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main">
+  <button class="tab" data-go="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span data-i18n="nav.home">Home</span></button>
+  <button class="tab" data-go="inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4z"/><path d="M4 8v8l8 4 8-4V8"/><path d="M12 12v8"/></svg><span data-i18n="nav.stock">Stock</span></button>
+  <button class="tab" data-go="sell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg><span data-i18n="nav.sell">Sell</span></button>
+  <button class="tab" data-go="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="nav.reports">Reports</span></button>
+</nav>
+
+<!-- The current screen is drawn into #view by js/router.js -->
+<main id="view" tabindex="-1"></main>
+<button class="cartbar" id="cartBar" data-act="gocart" hidden></button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="productDlg" aria-labelledby="pdTitle">
+  <form class="dlg" id="productForm" novalidate>
+    <h2 class="h2" id="pdTitle">Add product</h2>
+    <div class="fgrid">
+      <div class="field full"><label for="pf-name" data-i18n="form.name">Product name</label><input id="pf-name" required autocomplete="off" placeholder="e.g. Bottled water 500ml" data-i18n-ph="form.namePh"></div>
+      <div class="field"><label for="pf-price" data-i18n="form.price">Sell price</label><input id="pf-price" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div>
+      <div class="field"><label for="pf-qty" data-i18n="form.stock">In stock</label><input id="pf-qty" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+    </div>
+    <details class="more" id="pf-more">
+      <summary data-i18n="form.more">More options (cost, minimum, expiry…)</summary>
+      <div class="fgrid">
+        <div class="field"><label for="pf-min" data-i18n="form.min">Warn when stock reaches</label><input id="pf-min" type="number" inputmode="numeric" min="0" step="1" value="5"></div>
+        <div class="field"><label for="pf-cost" data-i18n="form.cost">Cost price</label><input id="pf-cost" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div>
+        <div class="field full"><label for="pf-cat" data-i18n="form.cat">Category</label><input id="pf-cat" list="cats" autocomplete="off" placeholder="e.g. Drinks" data-i18n-ph="form.catPh"><datalist id="cats"></datalist></div>
+        <div class="field full"><label for="pf-exp" data-i18n="form.exp">Expiry date (optional)</label><input id="pf-exp" type="date"></div>
+      </div>
+    </details>
+    <p class="hint" id="pf-hint" hidden></p>
+    <div class="btns">
+      <button type="button" class="btn danger left" id="pf-del" hidden data-i18n="form.delete">Delete product</button>
+      <button type="button" class="btn ghost" data-close data-i18n="common.cancel">Cancel</button>
+      <button type="submit" class="btn" data-i18n="form.save">Save product</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="restockDlg" aria-labelledby="rsTitle">
+  <form class="dlg" id="restockForm" novalidate>
+    <h2 class="h2" id="rsTitle">Restock</h2>
+    <p class="muted" id="rsInfo"></p>
+    <div class="fgrid">
+      <div class="field"><label for="rs-qty" data-i18n="restock.qty">Quantity received</label><input id="rs-qty" type="number" inputmode="numeric" min="1" step="1" value="12"></div>
+      <div class="field"><label for="rs-exp" data-i18n="restock.exp">New expiry date (optional)</label><input id="rs-exp" type="date"></div>
+    </div>
+    <div class="btns"><button type="button" class="btn ghost" data-close data-i18n="common.cancel">Cancel</button><button type="submit" class="btn" data-i18n="restock.submit">Add to stock</button></div>
+  </form>
+</dialog>
+
+<dialog id="settingsDlg" aria-labelledby="stTitle">
+  <div class="dlg">
+    <h2 class="h2" id="stTitle" data-i18n="settings.title">Settings</h2>
+    <div class="fgrid">
+      <div class="field full"><label for="st-shop" data-i18n="settings.shop">Shop name</label><input id="st-shop" autocomplete="off"></div>
+      <div class="field"><label for="st-lang" data-i18n="settings.lang">Language</label>
+        <select id="st-lang"><option value="km">ខ្មែរ</option><option value="en">English</option></select></div>
+      <div class="field"><label for="st-cur" data-i18n="settings.currency">Currency</label>
+        <select id="st-cur"><option value="KHR" data-i18n="settings.curKhr">Riel (៛)</option><option value="USD" data-i18n="settings.curUsd">US Dollar ($)</option></select></div>
+      <div class="field full"><label for="st-exp" data-i18n="settings.exp">Warn me about expiry</label>
+        <select id="st-exp"><option value="3">3 days before</option><option value="7">7 days before</option><option value="14">14 days before</option><option value="30">30 days before</option></select></div>
+    </div>
+    <p class="muted" id="st-backup-info" style="font-size:13px"></p>
+    <div class="btns">
+      <button type="button" class="btn ghost left" id="st-export" data-i18n="settings.export">Export backup</button>
+      <button type="button" class="btn ghost" id="st-import" data-i18n="settings.import">Import backup</button>
+      <input type="file" id="st-file" accept="application/json,.json" hidden>
+    </div>
+    <div class="btns">
+      <button type="button" class="btn ghost left" id="st-sample" data-i18n="settings.sample">Load sample data</button>
+      <button type="button" class="btn danger" id="st-clear" data-i18n="settings.clear">Clear all data</button>
+      <button type="button" class="btn" data-close data-i18n="settings.done">Done</button>
+    </div>
+    <p class="muted" style="font-size:13px" data-i18n="settings.storageNote">Your products and sales are saved in this browser only. Export a backup regularly so you do not lose them.</p>
+  </div>
+</dialog>
+
+</body>
+</html>

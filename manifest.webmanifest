@@ -1,0 +1,15 @@
+{
+  "name": "SmartStock",
+  "short_name": "SmartStock",
+  "description": "Simple stock and sales app for small shops.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F5EE",
+  "theme_color": "#0E7A5A",
+  "lang": "km",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

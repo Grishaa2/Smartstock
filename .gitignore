@@ -1,0 +1,11 @@
+# Third-party published papers — not redistributed
+research paper/
+
+# Editor and tooling folders
+.qodo/
+.vscode/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
